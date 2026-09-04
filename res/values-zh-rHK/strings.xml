@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright (C) 2020 The Proton AOSP Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Entry points in Settings -->
+    <string name="settings_entry_title">背面輕觸兩下</string>
+    <string name="settings_entry_summary_on">開啟 / <xliff:g id="action" example="Take screenshot">%1$s</xliff:g></string>
+    <string name="settings_entry_summary_off">關閉</string>
+    <string name="settings_search_keywords">Quick Tap, back tap, tap, gesture, assist, assistant, 背面輕觸, 輕觸, 手勢, 助理</string>
+
+    <!-- Items in Active Edge gesture settings -->
+    <string name="setting_enabled_title">使用背面輕觸兩下</string>
+    <string name="setting_footer_content">如要執行操作，請在手機背面中央附近輕觸兩下</string>
+    <string name="setting_sensitivity_title">敏感度</string>
+    <string name="setting_sensitivity_light">輕觸</string>
+    <string name="setting_sensitivity_heavy">重觸</string>
+    <string name="setting_screen_off_title">螢幕關閉時允許</string>
+    <string name="setting_screen_off_summary">可能會增加誤觸的機會</string>
+    <string name="setting_screen_off_blocked_summary">已被目前的操作封鎖</string>
+    <string name="setting_action_title">背面輕觸兩下時</string>
+
+    <!-- App picker -->
+    <string name="app_picker_dialog_title">選取應用程式</string>
+    <string name="app_select_title">選取應用程式</string>
+    <string name="activity_select_title">選取活動</string>
+    <string name="launch_app_select_title">@string/app_picker_dialog_title</string>
+    <string name="launch_app_select_summary">選取要透過背面輕觸兩下啟動的應用程式</string>
+
+    <!-- Actions -->
+    <string name="action_screenshot_name">擷取螢幕畫面</string>
+    <string name="action_assistant_name">開啟助理</string>
+    <string name="action_media_name">播放/暫停媒體</string>
+    <string name="action_notifications_name">開啟通知欄</string>
+    <string name="action_overview_name">開啟最近使用的應用程式</string>
+    <string name="action_camera_name">開啟相機</string>
+    <string name="action_power_menu_name">開啟電源選單</string>
+    <string name="action_mute_name">將通話和通知設為靜音</string>
+    <string name="action_flashlight_name">開啟/關閉電筒</string>
+    <string name="action_screen_name">開啟/關閉螢幕</string>
+    <string name="action_launch_name">啟動應用程式</string>
+
+    <!-- Toast -->
+    <string name="gesture_detected">偵測到背面輕觸兩下</string>
+
+    <!-- Haptic feedback intensity -->
+    <string name="pref_title_haptic_intensity">觸覺回饋強度</string>
+    <string-array name="pref_haptic_intensity_entries">
+        <item>弱</item>
+        <item>中</item>
+        <item>強</item>
+    </string-array>
+</resources>

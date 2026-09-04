@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright (C) 2020 The Proton AOSP Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Entry points in Settings -->
+    <string name="settings_entry_title">Швидке торкання</string>
+    <string name="settings_entry_summary_on">Увімкнено / <xliff:g id="action" example="Take screenshot">%1$s</xliff:g></string>
+    <string name="settings_entry_summary_off">Вимкнено</string>
+    <string name="settings_search_keywords">Quick Tap, back tap, tap, gesture, assist, assistant</string>
+
+    <!-- Items in Active Edge gesture settings -->
+    <string name="setting_enabled_title">Використовувати швидке торкання</string>
+    <string name="setting_footer_content">Щоб виконати дію, двічі торкніться задньої панелі телефона посередині</string>
+    <string name="setting_sensitivity_title">Чутливість</string>
+    <string name="setting_sensitivity_light">Легке торкання</string>
+    <string name="setting_sensitivity_heavy">Сильне торкання</string>
+    <string name="setting_screen_off_title">Дозволяти, коли екран вимкнено</string>
+    <string name="setting_screen_off_summary">Може збільшити кількість помилкових спрацювань</string>
+    <string name="setting_screen_off_blocked_summary">Заблоковано поточною дією</string>
+    <string name="setting_action_title">Коли двічі торкнутися задньої панелі</string>
+
+    <!-- App picker -->
+    <string name="app_picker_dialog_title">Виберіть додаток</string>
+    <string name="app_select_title">Вибрати додаток</string>
+    <string name="activity_select_title">Вибрати активність</string>
+    <string name="launch_app_select_title">@string/app_picker_dialog_title</string>
+    <string name="launch_app_select_summary">Виберіть додаток, який відкриватиметься швидким торканням</string>
+
+    <!-- Actions -->
+    <string name="action_screenshot_name">Зробити знімок екрана</string>
+    <string name="action_assistant_name">Відкрити Асистента</string>
+    <string name="action_media_name">Відтворення/пауза медіа</string>
+    <string name="action_notifications_name">Відкрити панель сповіщень</string>
+    <string name="action_overview_name">Відкрити перемикач останніх додатків</string>
+    <string name="action_camera_name">Відкрити камеру</string>
+    <string name="action_power_menu_name">Відкрити меню кнопки живлення</string>
+    <string name="action_mute_name">Вимкнути звук викликів і сповіщень</string>
+    <string name="action_flashlight_name">Увімкнути/вимкнути ліхтарик</string>
+    <string name="action_screen_name">Увімкнути/вимкнути екран</string>
+    <string name="action_launch_name">Запустити додаток</string>
+
+    <!-- Toast -->
+    <string name="gesture_detected">Швидке торкання розпізнано!</string>
+
+    <!-- Haptic feedback intensity -->
+    <string name="pref_title_haptic_intensity">Інтенсивність тактильного відгуку</string>
+    <string-array name="pref_haptic_intensity_entries">
+        <item>Слабка</item>
+        <item>Середня</item>
+        <item>Сильна</item>
+    </string-array>
+</resources>

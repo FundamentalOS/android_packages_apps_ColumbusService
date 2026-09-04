@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright (C) 2020 The Proton AOSP Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Entry points in Settings -->
+    <string name="settings_entry_title">النقر السريع</string>
+    <string name="settings_entry_summary_on">مفعّل / <xliff:g id="action" example="Take screenshot">%1$s</xliff:g></string>
+    <string name="settings_entry_summary_off">غير مفعّل</string>
+    <string name="settings_search_keywords">Quick Tap, back tap, tap, gesture, assist, assistant</string>
+
+    <!-- Items in Active Edge gesture settings -->
+    <string name="setting_enabled_title">استخدام النقر السريع</string>
+    <string name="setting_footer_content">لتنفيذ إجراء، انقر مرّتين على منتصف الجزء الخلفي من هاتفك</string>
+    <string name="setting_sensitivity_title">الحساسية</string>
+    <string name="setting_sensitivity_light">نقرة خفيفة</string>
+    <string name="setting_sensitivity_heavy">نقرة قوية</string>
+    <string name="setting_screen_off_title">السماح عند إيقاف الشاشة</string>
+    <string name="setting_screen_off_summary">قد يزيد من عمليات التفعيل الخاطئة</string>
+    <string name="setting_screen_off_blocked_summary">محظور بسبب الإجراء الحالي</string>
+    <string name="setting_action_title">عند النقر مرّتين على الجزء الخلفي</string>
+
+    <!-- App picker -->
+    <string name="app_picker_dialog_title">اختيار تطبيق</string>
+    <string name="app_select_title">اختيار تطبيق</string>
+    <string name="activity_select_title">اختيار نشاط</string>
+    <string name="launch_app_select_title">@string/app_picker_dialog_title</string>
+    <string name="launch_app_select_summary">اختَر تطبيقًا لفتحه باستخدام النقر السريع</string>
+
+    <!-- Actions -->
+    <string name="action_screenshot_name">التقاط لقطة شاشة</string>
+    <string name="action_assistant_name">فتح المساعد</string>
+    <string name="action_media_name">تشغيل الوسائط أو إيقافها مؤقتًا</string>
+    <string name="action_notifications_name">فتح لوحة الإشعارات</string>
+    <string name="action_overview_name">فتح مبدّل التطبيقات الأخيرة</string>
+    <string name="action_camera_name">فتح الكاميرا</string>
+    <string name="action_power_menu_name">فتح قائمة زر التشغيل</string>
+    <string name="action_mute_name">كتم صوت المكالمات والإشعارات</string>
+    <string name="action_flashlight_name">تشغيل/إيقاف المصباح اليدوي</string>
+    <string name="action_screen_name">تشغيل/إيقاف الشاشة</string>
+    <string name="action_launch_name">تشغيل تطبيق</string>
+
+    <!-- Toast -->
+    <string name="gesture_detected">تم رصد النقر السريع!</string>
+
+    <!-- Haptic feedback intensity -->
+    <string name="pref_title_haptic_intensity">شدة الاستجابة اللمسية</string>
+    <string-array name="pref_haptic_intensity_entries">
+        <item>خفيفة</item>
+        <item>متوسطة</item>
+        <item>قوية</item>
+    </string-array>
+</resources>
