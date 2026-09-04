@@ -12,6 +12,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.AsyncTask
+import android.util.Log
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -90,7 +91,7 @@ open class AppPicker : ListActivity() {
                     applist.add(info)
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e("Columbus", "AppPicker: failed to inspect installed app", e)
             }
         }
 

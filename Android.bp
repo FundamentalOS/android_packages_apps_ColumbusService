@@ -24,7 +24,6 @@ android_app {
         "privapp_whitelist_org.protonaosp.columbus",
     ],
     static_libs: [
-        "kotlin-stdlib",
         "androidx.preference_preference",
         "androidx.core_core-ktx",
         "tensorflowlite_java",

@@ -71,7 +71,7 @@ class ColumbusService : Service(), SharedPreferences.OnSharedPreferenceChangeLis
         }
         val vibratorManager = vibratorService
         vibrator = vibratorManager.defaultVibrator
-        
+
         val powerService = getSystemService(Context.POWER_SERVICE)
         if (powerService !is PowerManager) {
             throw IllegalStateException("Power service not available")
@@ -138,7 +138,7 @@ class ColumbusService : Service(), SharedPreferences.OnSharedPreferenceChangeLis
 
         // Cleanup current action
         action.destroy()
-        
+
         // Clear references
         action = DummyAction(this)
         super.onDestroy()
@@ -176,7 +176,7 @@ class ColumbusService : Service(), SharedPreferences.OnSharedPreferenceChangeLis
     private fun updateAction() {
         val key = prefs.getAction(this)
         dlog(TAG, "Setting action to $key")
-        
+
         // Cleanup old action before creating new one
         if (::action.isInitialized) {
             action.destroy()

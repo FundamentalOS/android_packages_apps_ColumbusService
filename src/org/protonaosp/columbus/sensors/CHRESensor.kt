@@ -67,7 +67,8 @@ class CHRESensor(val context: Context, var sensitivity: Float, val handler: Hand
 
         fun setListening(listening: Boolean) {
             if (listening) {
-                client = contextHubManager.createClient(contextHubManager.contextHubs[0], callback)
+                val hub = contextHubManager.contextHubs.firstOrNull() ?: return
+                client = contextHubManager.createClient(hub, callback)
 
                 val msg = ContextHubMessages.RecognizerStart()
                 // Only report events to AP if gesture is halfway done
