@@ -8,6 +8,7 @@ package org.protonaosp.columbus.actions
 import android.content.Context
 import android.content.Intent
 import android.os.UserHandle
+import android.util.Log
 import org.protonaosp.columbus.R
 import org.protonaosp.columbus.getDePrefs
 import org.protonaosp.columbus.getLaunchActionApp
@@ -35,13 +36,15 @@ class LaunchAction(context: Context) : Action(context) {
                 } else {
                     context.packageManager.getLaunchIntentForPackage(packageName)
                 }
-                ?.apply { (Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP) }
+                ?.apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP) }
 
         if (intent == null) return
 
         try {
             context.startActivityAsUser(intent, UserHandle.CURRENT)
-        } catch (e: Exception) {}
+        } catch (e: Exception) {
+            Log.e("Columbus", "LaunchAction: failed to start activity", e)
+        }
     }
 
     override fun run() {
