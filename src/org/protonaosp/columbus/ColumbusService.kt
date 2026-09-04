@@ -65,18 +65,10 @@ class ColumbusService : Service(), SharedPreferences.OnSharedPreferenceChangeLis
     }
 
     override fun onCreate() {
-        val vibratorService = getSystemService(Context.VIBRATOR_MANAGER_SERVICE)
-        if (vibratorService !is VibratorManager) {
-            throw IllegalStateException("Vibrator service not available")
-        }
-        val vibratorManager = vibratorService
+        val vibratorManager = requireSystemService<VibratorManager>()
         vibrator = vibratorManager.defaultVibrator
 
-        val powerService = getSystemService(Context.POWER_SERVICE)
-        if (powerService !is PowerManager) {
-            throw IllegalStateException("Power service not available")
-        }
-        val powerManager = powerService
+        val powerManager = requireSystemService<PowerManager>()
         wakelock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, TAG)
         handler = Handler.createAsync(Looper.getMainLooper())
         prefs = getDePrefs()

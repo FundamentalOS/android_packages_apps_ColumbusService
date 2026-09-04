@@ -25,6 +25,7 @@ import android.widget.TextView
 import java.util.ArrayList
 import java.util.Arrays
 import org.protonaosp.columbus.R
+import org.protonaosp.columbus.requireSystemService
 
 open class AppPicker : ListActivity() {
 
@@ -186,13 +187,7 @@ open class AppPicker : ListActivity() {
             val info = appList[position]
 
             if (view == null) {
-                val layoutInflater: LayoutInflater = run {
-                    val inflaterService = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE)
-                    if (inflaterService !is LayoutInflater) {
-                        throw IllegalStateException("Layout inflater service not available")
-                    }
-                    inflaterService
-                }
+                val layoutInflater: LayoutInflater = context.requireSystemService<LayoutInflater>()
                 view = layoutInflater.inflate(R.layout.app_list_item, null)
             }
 
@@ -233,13 +228,7 @@ open class AppPicker : ListActivity() {
             val info = appList[position]
 
             if (view == null) {
-                val layoutInflater: LayoutInflater = run {
-                    val inflaterService = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE)
-                    if (inflaterService !is LayoutInflater) {
-                        throw IllegalStateException("Layout inflater service not available")
-                    }
-                    inflaterService
-                }
+                val layoutInflater: LayoutInflater = context.requireSystemService<LayoutInflater>()
                 view = layoutInflater.inflate(android.R.layout.simple_list_item_1, null)
             }
 

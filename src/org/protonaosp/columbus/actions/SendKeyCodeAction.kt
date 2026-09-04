@@ -11,16 +11,11 @@ import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
+import org.protonaosp.columbus.requireSystemService
 
 open class SendKeyCodeAction(context: Context, val keyCode: Int) : Action(context) {
     private fun triggerVirtualKeypress() {
-        val im: InputManager = run {
-            val inputService = context.getSystemService(Context.INPUT_SERVICE)
-            if (inputService !is InputManager) {
-                throw IllegalStateException("Input service not available")
-            }
-            inputService
-        }
+        val im: InputManager = context.requireSystemService<InputManager>()
         val now: Long = SystemClock.uptimeMillis()
         val downEvent: KeyEvent =
             KeyEvent(

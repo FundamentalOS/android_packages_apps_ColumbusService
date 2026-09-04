@@ -11,15 +11,10 @@ import android.media.AudioManager
 import android.os.UserHandle
 import android.provider.Settings
 import android.widget.Toast
+import org.protonaosp.columbus.requireSystemService
 
 class MuteAction(context: Context) : Action(context) {
-    val service: AudioManager = run {
-        val audioService = context.getSystemService(Context.AUDIO_SERVICE)
-        if (audioService !is AudioManager) {
-            throw IllegalStateException("Audio service not available")
-        }
-        audioService
-    }
+    val service: AudioManager = context.requireSystemService<AudioManager>()
 
     override fun canRun() =
         context.resources.getBoolean(com.android.internal.R.bool.config_volumeHushGestureEnabled)

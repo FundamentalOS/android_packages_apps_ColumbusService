@@ -19,16 +19,11 @@ import android.view.MotionEvent
 import com.android.systemui.shared.system.InputChannelCompat
 import com.android.systemui.shared.system.InputMonitorCompat
 import org.protonaosp.columbus.TAG
+import org.protonaosp.columbus.requireSystemService
 
 class ScreenTouch(context: Context, val handler: Handler) : Gate(context, handler, 2) {
     private val clearBlocking = Runnable { setBlocking(false) }
-    private val powerManager: PowerManager = run {
-        val powerService = context.getSystemService(Context.POWER_SERVICE)
-        if (powerService !is PowerManager) {
-            throw IllegalStateException("Power service not available")
-        }
-        powerService
-    }
+    private val powerManager: PowerManager = context.requireSystemService<PowerManager>()
     private val powerReceiver =
         object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {

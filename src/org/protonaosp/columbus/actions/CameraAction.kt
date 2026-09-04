@@ -11,15 +11,10 @@ import android.content.Intent
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.MediaStore
+import org.protonaosp.columbus.requireSystemService
 
 class CameraAction(context: Context) : Action(context) {
-    val pm: PowerManager = run {
-        val powerService = context.getSystemService(Context.POWER_SERVICE)
-        if (powerService !is PowerManager) {
-            throw IllegalStateException("Power service not available")
-        }
-        powerService
-    }
+    val pm: PowerManager = context.requireSystemService<PowerManager>()
 
     override fun run() {
         if (!pm.isInteractive) {

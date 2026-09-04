@@ -11,15 +11,10 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Handler
 import android.os.PowerManager
+import org.protonaosp.columbus.requireSystemService
 
 class PowerState(context: Context, handler: Handler) : TransientGate(context, handler) {
-    private val powerManager: PowerManager = run {
-        val powerService = context.getSystemService(Context.POWER_SERVICE)
-        if (powerService !is PowerManager) {
-            throw IllegalStateException("Power service not available")
-        }
-        powerService
-    }
+    private val powerManager: PowerManager = context.requireSystemService<PowerManager>()
     private val powerReceiver =
         object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {

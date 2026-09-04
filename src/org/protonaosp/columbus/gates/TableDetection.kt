@@ -16,19 +16,14 @@ import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
+import org.protonaosp.columbus.requireSystemService
 
 // References:
 // https://stackoverflow.com/questions/30948131/how-to-know-if-android-device-is-flat-on-table
 // https://stackoverflow.com/questions/11175599/how-to-measure-the-tilt-of-the-phone-in-xy-plane-using-accelerometer-in-android/15149421#15149421
 class TableDetection(context: Context, val handler: Handler) : Gate(context, handler, 2) {
 
-    private val sensorManager: SensorManager = run {
-        val sensorService = context.getSystemService(Context.SENSOR_SERVICE)
-        if (sensorService !is SensorManager) {
-            throw IllegalStateException("Sensor service not available")
-        }
-        sensorService
-    }
+    private val sensorManager: SensorManager = context.requireSystemService<SensorManager>()
     private val accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
     private val sensorListener =
         object : SensorEventListener {

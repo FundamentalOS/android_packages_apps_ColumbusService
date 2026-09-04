@@ -9,15 +9,10 @@ package org.protonaosp.columbus.actions
 import android.content.Context
 import android.os.PowerManager
 import android.os.SystemClock
+import org.protonaosp.columbus.requireSystemService
 
 class ScreenAction(context: Context) : Action(context) {
-    val pm: PowerManager = run {
-        val powerService = context.getSystemService(Context.POWER_SERVICE)
-        if (powerService !is PowerManager) {
-            throw IllegalStateException("Power service not available")
-        }
-        powerService
-    }
+    val pm: PowerManager = context.requireSystemService<PowerManager>()
 
     override fun run() {
         if (pm.isInteractive) {

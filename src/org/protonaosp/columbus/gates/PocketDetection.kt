@@ -17,6 +17,7 @@ import android.hardware.SensorManager
 import android.os.Handler
 import android.os.PowerManager
 import org.protonaosp.columbus.dlog
+import org.protonaosp.columbus.requireSystemService
 
 /*
    This one is slightly odd as a sensor listener doesn't stay running in the background to allow for asynchronous listening.
@@ -28,13 +29,7 @@ class PocketDetection(context: Context, val handler: Handler) : Gate(context, ha
         private const val TAG: String = "PocketDetection"
     }
 
-    private val powerManager: PowerManager = run {
-        val powerService = context.getSystemService(Context.POWER_SERVICE)
-        if (powerService !is PowerManager) {
-            throw IllegalStateException("Power service not available")
-        }
-        powerService
-    }
+    private val powerManager: PowerManager = context.requireSystemService<PowerManager>()
     private val powerReceiver =
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
@@ -42,13 +37,7 @@ class PocketDetection(context: Context, val handler: Handler) : Gate(context, ha
             }
         }
     private var wasBlocked = false
-    private val sensorManager: SensorManager = run {
-        val sensorService = context.getSystemService(Context.SENSOR_SERVICE)
-        if (sensorService !is SensorManager) {
-            throw IllegalStateException("Sensor service not available")
-        }
-        sensorService
-    }
+    private val sensorManager: SensorManager = context.requireSystemService<SensorManager>()
     private val proximitySensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY)
     private val proximityMax: Float? = proximitySensor?.maximumRange
     private val sensorListener =

@@ -11,14 +11,13 @@ import android.telecom.TelecomManager
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
 import java.util.concurrent.Executor
+import org.protonaosp.columbus.systemServiceOrNull
 
 class TelephonyActivity(context: Context, handler: Handler) : Gate(context, handler, 2) {
     private var callBlocked: Boolean = false
 
-    private val telephonyManager: TelephonyManager? =
-        context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
-    private val telecomManager: TelecomManager? =
-        context.getSystemService(Context.TELECOM_SERVICE) as? TelecomManager
+    private val telephonyManager: TelephonyManager? = context.systemServiceOrNull<TelephonyManager>()
+    private val telecomManager: TelecomManager? = context.systemServiceOrNull<TelecomManager>()
 
     inner class PhoneCallback : TelephonyCallback(), TelephonyCallback.CallStateListener {
         override fun onCallStateChanged(state: Int) {

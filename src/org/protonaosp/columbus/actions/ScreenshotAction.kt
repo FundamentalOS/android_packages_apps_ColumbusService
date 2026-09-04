@@ -12,17 +12,12 @@ import android.os.Looper
 import android.os.PowerManager
 import android.view.WindowManager
 import com.android.internal.util.ScreenshotHelper
+import org.protonaosp.columbus.requireSystemService
 
 class ScreenshotAction(context: Context) : Action(context) {
     val helper = ScreenshotHelper(context)
     private val handler = Handler.createAsync(Looper.getMainLooper())
-    val pm: PowerManager = run {
-        val powerService = context.getSystemService(Context.POWER_SERVICE)
-        if (powerService !is PowerManager) {
-            throw IllegalStateException("Power service not available")
-        }
-        powerService
-    }
+    val pm: PowerManager = context.requireSystemService<PowerManager>()
 
     override fun canRun() = pm.isInteractive
 

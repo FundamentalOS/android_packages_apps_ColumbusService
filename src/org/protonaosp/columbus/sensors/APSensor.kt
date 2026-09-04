@@ -12,6 +12,7 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Handler
 import org.protonaosp.columbus.actions.*
+import org.protonaosp.columbus.requireSystemService
 
 class APSensor(val context: Context, var sensitivity: Float, val handler: Handler) :
     ColumbusSensor() {
@@ -25,11 +26,7 @@ class APSensor(val context: Context, var sensitivity: Float, val handler: Handle
     private var isListening: Boolean = false
 
     init {
-        val sensorService = context.getSystemService(Context.SENSOR_SERVICE)
-        if (sensorService !is SensorManager) {
-            throw IllegalStateException("Sensor service not available")
-        }
-        sensorManager = sensorService
+        sensorManager = context.requireSystemService<SensorManager>()
         accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
         gyroscope = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
         heuristicMode = isHeuristicMode(context)

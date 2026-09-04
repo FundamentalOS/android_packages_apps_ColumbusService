@@ -10,16 +10,11 @@ import android.content.Context
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.WindowManagerGlobal
+import org.protonaosp.columbus.requireSystemService
 
 class PowerMenuAction(context: Context) : Action(context) {
     val wm = WindowManagerGlobal.getWindowManagerService()
-    val pm: PowerManager = run {
-        val powerService = context.getSystemService(Context.POWER_SERVICE)
-        if (powerService !is PowerManager) {
-            throw IllegalStateException("Power service not available")
-        }
-        powerService
-    }
+    val pm: PowerManager = context.requireSystemService<PowerManager>()
 
     override fun run() {
         if (!pm.isInteractive) {

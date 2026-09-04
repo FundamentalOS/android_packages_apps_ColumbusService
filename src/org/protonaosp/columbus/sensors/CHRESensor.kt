@@ -16,6 +16,7 @@ import com.google.protobuf.nano.MessageNano
 import org.protonaosp.columbus.TAG
 import org.protonaosp.columbus.actions.*
 import org.protonaosp.columbus.proto.nano.ContextHubMessages
+import org.protonaosp.columbus.requireSystemService
 
 private const val NANOAPP_ID = 0x476f6f676c001019L
 
@@ -26,13 +27,7 @@ class CHRESensor(val context: Context, var sensitivity: Float, val handler: Hand
     private var isListening: Boolean = false
 
     init {
-        contextHubManager = run {
-            val contextHubService = context.getSystemService(Context.CONTEXTHUB_SERVICE)
-            if (contextHubService !is ContextHubManager) {
-                throw IllegalStateException("Context Hub service not available")
-            }
-            contextHubService
-        }
+        contextHubManager = context.requireSystemService<ContextHubManager>()
         callback = CHRECallback()
     }
 
